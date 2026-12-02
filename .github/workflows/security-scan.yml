@@ -17,7 +17,7 @@ jobs:
     name: Vulnerability scan (filesystem)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trivy — scan repo for CRITICAL/HIGH CVEs
         uses: aquasecurity/trivy-action@0.24.0
         with:
@@ -42,7 +42,7 @@ jobs:
     name: Vulnerability scan (Docker images)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trivy — scan all Dockerfiles' base images
         uses: aquasecurity/trivy-action@0.24.0
         with:
@@ -55,7 +55,7 @@ jobs:
     name: Secret detection
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Gitleaks — full git history scan
@@ -67,7 +67,7 @@ jobs:
     name: IaC misconfiguration scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: aquasecurity/tfsec-action@v1.0.3
         with:
           soft_fail: false
